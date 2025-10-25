@@ -37,17 +37,16 @@ RUN chmod +x /entrypoint.sh && \
     chmod +x /healthcheck/index.sh
 
 RUN python3 -m venv /opt/venv && chown -R zuna:zuna /opt/venv
+
+USER zuna
 ENV PATH="/opt/venv/bin:$PATH"
 
 RUN pip install --no-cache-dir jupyterlab
-
 RUN mkdir -p /home/zuna/workspace && chmod -R 777 /home/zuna && chown -R zuna:zuna /home/zuna
 
 # Environment variable for headless EGL rendering
 ENV MUJOCO_GL=egl
 WORKDIR /home/zuna/workspace
-
-USER zuna
 
 RUN mkdir -p /home/zuna/.local/share/warp && \
     echo -n 'yes' > /home/zuna/.local/share/warp/accepted-tos.txt
