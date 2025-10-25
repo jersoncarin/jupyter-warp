@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  warp:
+    image: warp-docker
+    container_name: warp
+    restart: always
+
+    device_cgroup_rules:
+      - "c 10:200 rwm"
+
+    # GPU access
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    environment:
+      - WARP_SLEEP=2
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      # - WARP_LICENSE_KEY=
+      # - WARP_ENABLE_NAT=1
+
+    cap_add:
+      - MKNOD
+      - AUDIT_WRITE
+      - NET_ADMIN
+
+    sysctls:
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv4.conf.all.src_valid_mark=1
+      # - net.ipv4.ip_forward=1
+      # - net.ipv6.conf.all.forwarding=1
+      # - net.ipv6.conf.all.accept_ra=2
+
+    ports:
+      - "8888:8888"
+
+    # persist workspace
+    volumes:
+      - /home/airlab/baguhin:/home/zuna/workspace
