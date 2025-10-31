@@ -1,13 +1,11 @@
-version: "3.8"
-
 services:
   warp:
-    image: warp-docker
+    image: athenalpha/warp-docker
     container_name: warp
     restart: always
-
-    device_cgroup_rules:
-      - "c 10:200 rwm"
+      
+    runtime: nvidia
+    privileged: true
 
     # GPU access
     deploy:
@@ -42,4 +40,11 @@ services:
 
     # persist workspace
     volumes:
-      - /home/airlab/baguhin:/home/zuna/workspace
+      - /home/airlab/baguhin:/home/zuna
+      - warp_venv:/opt/venv
+      
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  warp_venv:

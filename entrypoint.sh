@@ -76,4 +76,13 @@ if [ -n "$WARP_ENABLE_NAT" ]; then
 fi
 
 source /opt/venv/bin/activate
-jupyter lab --no-browser --ip=0.0.0.0 --allow-root --ServerApp.token= --ServerApp.password= --ServerApp.disable_check_xsrf=True --ServerApp.root_dir=/home/zuna/workspace
+
+# Start JupyterLab in background
+jupyter lab --no-browser --ip=0.0.0.0 \
+--allow-root --ServerApp.token= \
+--ServerApp.password= \
+--ServerApp.disable_check_xsrf=True \
+--ServerApp.root_dir=/home/zuna/workspace &
+
+# Start code-server on port 9001, no auth, workspace at /home/zuna/workspace
+code-server --bind-addr 0.0.0.0:9001 --auth none --disable-telemetry /home/zuna/workspace

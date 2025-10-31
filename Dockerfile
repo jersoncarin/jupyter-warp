@@ -21,6 +21,9 @@ RUN apt-get update -y && apt-get upgrade -y && \
 
 RUN apt-get update && apt-get install cloudflare-warp
 
+# Install code-server (VS Code in browser)
+RUN curl -fsSL https://code-server.dev/install.sh | sh
+
 RUN mkdir /var/run/sshd
 RUN sed -i 's/#PasswordAuthentication yes/PasswordAuthentication yes/' /etc/ssh/sshd_config
 RUN echo "PermitRootLogin no" >> /etc/ssh/sshd_config
@@ -59,5 +62,12 @@ ENV WARP_ENABLE_NAT=
 HEALTHCHECK --interval=15s --timeout=5s --start-period=10s --retries=3 \
   CMD /healthcheck/index.sh
 
+
+# Expose code-server port
+EXPOSE 9001
+EXPOSE 9002
+EXPOSE 9003
+EXPOSE 9004
+EXPOSE 9005
 
 ENTRYPOINT ["/entrypoint.sh"]
